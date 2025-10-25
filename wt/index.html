@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediAid — Emergency Care</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4Q9H8GsIJ8R8TM3zP/2Q0Q4K+Ww2GZ7m2R6Z9E2A0c="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+      defer
+    ></script>
+    <style id="bg-override">
+  
+      body {
+        background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+          url('data:image/jpeg;base64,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');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-attachment: fixed; 
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <a href="#" class="logo" aria-label="MediAid Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>
+          <path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>MediAid</span>
+      </a>
+
+      <!-- CSS-only hamburger menu -->
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger" aria-hidden="true">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </label>
+
+      <ul class="nav-links">
+        <li><a class="active" href="index.html" data-translate="nav.home">Home</a></li>
+        <li><a href="firstaid.html" data-translate="nav.emergency_info">Emergency Info</a></li>
+        <li><a href="emergency-booking.html">Emergency Booking</a></li>
+        <li><a href="doctors.html" data-translate="nav.doctors">Doctors</a></li>
+        <li><a href="appointments.html" data-translate="nav.appointments">Appointments</a></li>
+        <li><a href="donations.html" data-translate="nav.donations">Donations</a></li>
+        
+        <li><a href="donors.html" data-translate="nav.patients">Donors</a></li>
+        <li><a href="patients.html" data-translate="nav.patients">Patients</a></li>
+        <li><a href="contact.html" data-translate="nav.contact">Contact</a></li>
+      </ul>
+
+      <!-- Language Switcher -->
+      <div class="language-switcher">
+        <select id="language-select" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+      
+      
+
+      <!-- Auth Actions removed per request -->
+    </header>
+
+    <main>
+      <section id="home-hero" class="hero section">
+        <div class="container hero-inner">
+          <div class="hero-image-only">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2TL6XQayPFf4Bby92H1H7nJC-1i4DSEXQOA&s" alt="Hospital exterior" style="width:610px; height: 500px;; border-radius:16px; border:1px solid var(--border-glass); box-shadow: var(--shadow);" />
+          </div>
+          <div class="hero-copy">
+            <h1 style="margin-bottom:8px;">Welcome to MediAid</h1>
+            <p class="section-lead">This website helps patients and caregivers quickly access first-aid guidance, find specialists, book appointments, and coordinate life-saving blood and organ donations.</p>
+            <ul class="ticks" style="margin-top:10px;">
+              <li>Clear first-aid steps for common emergencies</li>
+              <li>Easy donor pledges and request listings</li>
+              <li>Fast navigation to doctors and appointments</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <style>
+        /* Hide legacy sections on the home page */
+        #home, #tracking, #donors, #patients, #stats, #doctors, #appointments, #cpr-guide, #info, #video-call, #chat, #donation, #organ-pledge { display: none !important; }
+      </style>
+      <!-- Hero Section -->
+      <section id="home" class="hero section">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p data-translate="hero.description">
+              Get quick guidance, learn critical first-aid steps, and connect with a doctor via
+              video or chat. In life's urgent moments, every second matters.
+            </p>
+            <div class="cta-row">
+              <a id="call108Btn" class="btn btn-primary" href="tel:108" onclick="location.hash='#tracking'" data-translate="hero.call_108">Call 108</a>
+              <a class="btn btn-outline" href="#video-call" data-translate="hero.video_call">Start Video Call</a>
+              <a class="btn btn-ghost" href="#chat" data-translate="hero.chat">Open Chat</a>
+            </div>
+          <small class="disclaimer" data-translate="hero.disclaimer">If you are in immediate danger, call your local emergency number.</small>
+        </div>
+        <div class="hero-card">
+            <div class="stat">
+              <span class="num">60s</span>
+              <span class="label">Average triage time</span>
+            </div>
+            <div class="divider"></div>
+            <ul class="ticks">
+              <li>Verified Doctors</li>
+              <li>HIPAA-conscious Design</li>
+              <li>Secure & Private</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Ambulance Tracking -->
+      <section id="tracking" class="section tracking">
+        <div class="container">
+          <h2 data-translate="tracking.title">Live Ambulance Tracking</h2>
+          <p class="section-lead" data-translate="tracking.description">Real-time tracking of your dispatched ambulance. Monitor location, ETA, and driver information.</p>
+          <div class="tracking-layout">
+            <div id="map" class="map" role="img" aria-label="Ambulance live location on map"></div>
+            <div class="tracking-panel">
+
+              <div class="panel-actions">
+                <a class="btn btn-outline" href="#home">Back to Home</a>
+                <a class="btn btn-primary" href="tel:108">Call 108</a>
+                <button class="btn btn-ghost" id="refresh-tracking">Refresh</button>
+              </div>
+              <small class="disclaimer">This is a demo simulation. Real tracking requires integration with the EMS provider.</small>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function() {
+            let trackingData = {
+              map: null,
+              userMarker: null,
+              ambMarker: null,
+              route: null,
+              timer: null,
+              step: 0,
+              totalSteps: 240,
+              isTracking: false
+            };
+
+            function initTracking() {
+              if (window._mapInitialized) return; // prevent re-init
+              window._mapInitialized = true;
+              
+              // Default coordinates (simulated): user and hospital
+              const user = { lat: 17.3850, lng: 78.4867 }; // Hyderabad center
+              const hospital = { lat: 17.418, lng: 78.442 }; // Sample hospital
+
+              trackingData.map = L.map('map').setView([user.lat, user.lng], 12);
+              L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+              }).addTo(trackingData.map);
+
+              // Create markers with better styling
+              const userIcon = L.divIcon({
+                className: 'user-marker',
+                html: '<div class="marker-pulse"><div class="marker-inner">📍</div></div>',
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+              });
+              
+              const ambIcon = L.divIcon({
+                className: 'ambulance-marker',
+                html: '<div class="ambulance-pulse"><div class="ambulance-inner">🚑</div></div>',
+                iconSize: [40, 40],
+                iconAnchor: [20, 20]
+              });
+
+              const pharmacyIcon = L.divIcon({
+                className: 'pharmacy-marker',
+                html: '<div class="pharmacy-pulse"><div class="pharmacy-inner">💊</div></div>',
+                iconSize: [25, 25],
+                iconAnchor: [12, 12]
+              });
+
+              trackingData.userMarker = L.marker([user.lat, user.lng], { icon: userIcon })
+                .addTo(trackingData.map)
+                .bindPopup('<strong>Your Location</strong><br>Emergency reported from here');
+
+              trackingData.ambMarker = L.marker([hospital.lat, hospital.lng], { icon: ambIcon })
+                .addTo(trackingData.map)
+                .bindPopup('<strong>Ambulance #108-A23</strong><br>Driver: R. Kumar<br>Status: En Route');
+
+              // Add pharmacy markers
+              const pharmacies = [
+                { lat: 17.3900, lng: 78.4800, name: 'Apollo Pharmacy', status: 'Open', distance: '0.8 km' },
+                { lat: 17.4000, lng: 78.4900, name: 'MedPlus Pharmacy', status: 'Open', distance: '1.2 km' },
+                { lat: 17.4100, lng: 78.5000, name: 'Wellness Forever', status: 'Closed', distance: '1.5 km' }
+              ];
+
+              trackingData.pharmacyMarkers = [];
+              pharmacies.forEach(pharmacy => {
+                const marker = L.marker([pharmacy.lat, pharmacy.lng], { icon: pharmacyIcon })
+                  .addTo(trackingData.map)
+                  .bindPopup(`<strong>${pharmacy.name}</strong><br>Distance: ${pharmacy.distance}<br>Status: ${pharmacy.status}`);
+                trackingData.pharmacyMarkers.push(marker);
+              });
+
+              // Route polyline with better styling
+              trackingData.route = [ [hospital.lat, hospital.lng], [user.lat, user.lng] ];
+              const line = L.polyline(trackingData.route, { 
+                color: '#00b4db', 
+                weight: 6,
+                opacity: 0.8,
+                dashArray: '10, 10'
+              }).addTo(trackingData.map);
+              
+              trackingData.map.fitBounds(line.getBounds(), { padding: [30, 30] });
+
+              // Start tracking simulation
+              startTrackingSimulation();
+              
+              // Setup refresh button
+              const refreshBtn = document.getElementById('refresh-tracking');
+              if (refreshBtn) {
+                refreshBtn.addEventListener('click', () => {
+                  resetTracking();
+                  startTrackingSimulation();
+                });
+              }
+
+              
+            }
+
+            function startTrackingSimulation() {
+              if (trackingData.isTracking) return;
+              trackingData.isTracking = true;
+              trackingData.step = 0;
+
+              const etaEl = document.getElementById('trk-eta');
+              const statusEl = document.getElementById('trk-status');
+              const locationEl = document.getElementById('trk-location');
+              const distanceEl = document.getElementById('trk-distance');
+              const speedEl = document.getElementById('trk-speed');
+              const progressEl = document.getElementById('progress-fill');
+              const percentageEl = document.getElementById('progress-percentage');
+
+              // Location names for simulation
+              const locations = [
+                'Leaving Hospital',
+                'On Main Road',
+                'Approaching Junction',
+                'Near Your Area',
+                'Almost There',
+                'Arrived at Location'
+              ];
+
+              function lerp(a, b, t) { return a + (b - a) * t; }
+              
+              function tick() {
+                trackingData.step++;
+                const t = Math.min(1, trackingData.step / trackingData.totalSteps);
+                
+                // Update ambulance position
+                const startLat = trackingData.route[0][0];
+                const startLng = trackingData.route[0][1];
+                const endLat = trackingData.route[1][0];
+                const endLng = trackingData.route[1][1];
+                
+                const lat = lerp(startLat, endLat, t);
+                const lng = lerp(startLng, endLng, t);
+                trackingData.ambMarker.setLatLng([lat, lng]);
+                
+                // Update progress
+                const progress = Math.round(t * 100);
+                if (progressEl) progressEl.style.width = `${progress}%`;
+                if (percentageEl) percentageEl.textContent = `${progress}%`;
+                
+                // Update ETA countdown
+                const secs = Math.max(0, Math.round((trackingData.totalSteps - trackingData.step)));
+                const min = Math.floor(secs / 60);
+                const s = secs % 60;
+                if (etaEl) etaEl.textContent = `${min}m ${s.toString().padStart(2,'0')}s`;
+                
+                // Update location based on progress
+                const locationIndex = Math.floor(t * (locations.length - 1));
+                if (locationEl) locationEl.textContent = locations[locationIndex];
+                
+                // Update distance (simulated)
+                const totalDistance = 5.2; // km
+                const remainingDistance = totalDistance * (1 - t);
+                if (distanceEl) distanceEl.textContent = `${remainingDistance.toFixed(1)} km`;
+                
+                // Update speed (simulated)
+                const speed = 45 + Math.random() * 10; // 45-55 km/h
+                if (speedEl) speedEl.textContent = `${Math.round(speed)} km/h`;
+                
+                // Update status
+                if (t >= 1) {
+                  if (statusEl) statusEl.textContent = 'Arrived';
+                  if (locationEl) locationEl.textContent = 'At Your Location';
+                  if (distanceEl) distanceEl.textContent = '0.0 km';
+                  if (speedEl) speedEl.textContent = '0 km/h';
+                  trackingData.ambMarker.bindPopup('<strong>Ambulance #108-A23</strong><br>Driver: R. Kumar<br>Status: Arrived').openPopup();
+                  clearInterval(trackingData.timer);
+                  trackingData.isTracking = false;
+                }
+              }
+              
+              trackingData.timer = setInterval(tick, 1000);
+              tick();
+            }
+
+            function resetTracking() {
+              if (trackingData.timer) {
+                clearInterval(trackingData.timer);
+                trackingData.timer = null;
+              }
+              trackingData.isTracking = false;
+              trackingData.step = 0;
+              
+              // Reset UI elements
+              const etaEl = document.getElementById('trk-eta');
+              const statusEl = document.getElementById('trk-status');
+              const locationEl = document.getElementById('trk-location');
+              const distanceEl = document.getElementById('trk-distance');
+              const speedEl = document.getElementById('trk-speed');
+              const progressEl = document.getElementById('progress-fill');
+              const percentageEl = document.getElementById('progress-percentage');
+              
+              if (etaEl) etaEl.textContent = '--';
+              if (statusEl) statusEl.textContent = 'Ambulance Dispatched';
+              if (locationEl) locationEl.textContent = 'En Route to Patient';
+              if (distanceEl) distanceEl.textContent = '--';
+              if (speedEl) speedEl.textContent = '--';
+              if (progressEl) progressEl.style.width = '0%';
+              if (percentageEl) percentageEl.textContent = '0%';
+              
+              // Reset ambulance position
+              if (trackingData.ambMarker && trackingData.route) {
+                trackingData.ambMarker.setLatLng([trackingData.route[0][0], trackingData.route[0][1]]);
+                trackingData.ambMarker.bindPopup('<strong>Ambulance #108-A23</strong><br>Driver: R. Kumar<br>Status: En Route');
+              }
+            }
+
+            
+
+            function whenHashIsTracking() {
+              if (location.hash === '#tracking') initTracking();
+            }
+            window.addEventListener('hashchange', whenHashIsTracking);
+            document.addEventListener('DOMContentLoaded', whenHashIsTracking);
+          })();
+        </script>
+      </section>
+
+      
+
+      <!-- Donor Lists -->
+      <section id="donors" class="section">
+        <div class="container">
+          <h2>Community Donors</h2>
+          <p class="section-lead">All pledges made on this page are listed here.</p>
+
+          <div class="grid cards">
+            <article class="card">
+              <h3>Organ Donors</h3>
+              <div class="form-actions" style="margin:0 0 12px; align-items:center;">
+                <input id="organ-search" type="search" placeholder="Search organ donors by name, city, organ" aria-label="Search organ donors" style="flex:1; min-width:220px;">
+                <span class="btn btn-ghost" aria-live="polite" style="pointer-events:none;">Total: <strong id="organ-total">0</strong></span>
+                <button id="organ-donors-refresh" class="btn btn-outline" type="button">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table class="table" aria-label="Organ donors list">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Phone</th>
+                      <th>City</th>
+                      <th>Organ</th>
+                      <th>Amount (INR)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="organ-rows"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <h3>Blood Donors</h3>
+              <div class="form-actions" style="margin:0 0 12px; align-items:center;">
+                <input id="blood-search" type="search" placeholder="Search blood donors by name, city, group" aria-label="Search blood donors" style="flex:1; min-width:220px;">
+                <span class="btn btn-ghost" aria-live="polite" style="pointer-events:none;">Total: <strong id="blood-total">0</strong></span>
+                <button id="blood-donors-refresh" class="btn btn-outline" type="button">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table class="table" aria-label="Blood donors list">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Phone</th>
+                      <th>City</th>
+                      <th>Blood Group</th>
+                    </tr>
+                  </thead>
+                  <tbody id="blood-rows"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Patients -->
+      <section id="patients" class="section patients">
+        <div class="container">
+          <h2>Patients</h2>
+          <p class="section-lead">Recently booked appointments appear here. Use search to filter.</p>
+          <div class="form-actions" style="margin:0 0 12px; align-items:center;">
+            <input id="patient-search" type="search" placeholder="Search patients by name, email, phone, or doctor" aria-label="Search patients" style="flex:1; min-width:240px;">
+            <span class="btn btn-ghost" aria-live="polite" style="pointer-events:none;">Total: <strong id="patients-total">0</strong></span>
+          </div>
+          <div class="table-wrap">
+            <table class="table" aria-label="Patients list">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Doctor</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Fee</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Populated by script -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Bar -->
+      <section id="stats" class="section stats">
+        <div class="container stats-grid">
+          <div class="stat-card">
+            <div class="label">Doctors</div>
+            <div class="value" id="count-doctors">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Patients</div>
+            <div class="value" id="count-patients">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Appointments</div>
+            <div class="value" id="count-appts">0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Doctors -->
+      <section id="doctors" class="section doctors">
+        <div class="container">
+          <h2>Our Doctors</h2>
+          <p class="section-lead">Trusted, experienced specialists available for you.</p>
+          <div class="grid cards doctors-grid">
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">👩‍⚕️</div>
+              <h3>Dr. shaik mansur khan</h3>
+              <p>Cardiologist • 12+ yrs • English, Hindi</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">👨‍⚕️</div>
+              <h3>Dr. revanth Ali</h3>
+              <p>Orthopedic • 10+ yrs • English, Marathi</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🧑‍⚕️</div>
+              <h3>Dr. Sofia Iyer</h3>
+              <p>Pediatrics • 8+ yrs • English, Tamil</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">👨‍⚕️</div>
+              <h3>Dr. Arjun Das</h3>
+              <p>General Medicine • 15+ yrs • English, Bengali</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🧠</div>
+              <h3>Dr. Nisha Kapoor</h3>
+              <p>Neurologist • 11+ yrs • English, Hindi</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🫀</div>
+              <h3>Dr. Rahul Menon</h3>
+              <p>Interventional Cardiologist • 14+ yrs • English, Malayalam</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🦴</div>
+              <h3>Dr. Kavya Reddy</h3>
+              <p>Sports Medicine & Ortho • 9+ yrs • English, Telugu</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🩺</div>
+              <h3>Dr. Imran Qureshi</h3>
+              <p>Internal Medicine • 18+ yrs • English, Urdu</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🌿</div>
+              <h3>Dr. Maya Sen</h3>
+              <p>Dermatology • 7+ yrs • English, Bengali</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🎗️</div>
+              <h3>Dr. Vikram Shah</h3>
+              <p>Oncology • 13+ yrs • English, Gujarati</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🤰</div>
+              <h3>Dr. Ananya Bose</h3>
+              <p>Gynecology & Obstetrics • 12+ yrs • English, Hindi</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">👂</div>
+              <h3>Dr. Suraj Patil</h3>
+              <p>ENT (Otolaryngology) • 9+ yrs • English, Marathi</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🧪</div>
+              <h3>Dr. Priya Nambiar</h3>
+              <p>Endocrinology • 10+ yrs • English, Malayalam</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🫁</div>
+              <h3>Dr. Farhan Siddiqui</h3>
+              <p>Pulmonology • 11+ yrs • English, Urdu</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">👁️</div>
+              <h3>Dr. Aditi Mehra</h3>
+              <p>Ophthalmology • 8+ yrs • English, Punjabi</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+            <article class="card doctor">
+              <div class="doc-avatar" aria-hidden="true">🧫</div>
+              <h3>Dr. Rohan Kulkarni</h3>
+              <p>Gastroenterology • 16+ yrs • English, Kannada</p>
+              <a class="btn btn-outline" href="#appointments">Book Appointment</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Appointments -->
+      <section id="appointments" class="section appointments">
+        <div class="container">
+          <h2>Book an Appointment</h2>
+          <p class="section-lead">Fill out the form to request a visit. We’ll confirm by phone or email.</p>
+          <form class="form" action="#" method="get" aria-label="Appointment form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fullName">Full Name</label>
+                <input id="fullName" name="fullName" type="text" required placeholder="Your name" />
+              </div>
+              <div class="form-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-field">
+                <label for="phone">Phone</label>
+                <input id="phone" name="phone" type="tel" required placeholder="999-999-9999" />
+              </div>
+              <div class="form-field">
+                <label for="doctor">Doctor</label>
+                <select id="doctor" name="doctor" required>
+                  <option value="">Select a doctor</option>
+                </select>
+              <div class="form-field">
+                <label for="date">Preferred Date</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+              <div class="form-field">
+                <label for="time">Preferred Time</label>
+                <input id="time" name="time" type="time" required />
+              </div>
+              <div class="form-field">
+                <label for="appointmentFee">Appointment Fee (INR)</label>
+                <input id="appointmentFee" name="appointmentFee" type="number" min="0" step="1" placeholder="0" />
+              </div>
+              <div class="form-field">
+                <label for="advanceAmount">Advance Amount (INR)</label>
+                <input id="advanceAmount" name="advanceAmount" type="number" min="0" step="1" placeholder="Auto" />
+              </div>
+              <div class="form-field form-span">
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Symptoms or special requests (optional)"></textarea>
+              </div>
+            </div>
+            <div class="form-span" style="margin-top:8px; border-top:1px solid var(--border-glass); padding-top:8px; display:flex; justify-content:flex-end; gap:16px; flex-wrap:wrap;">
+              <div><small style="color:var(--muted);">Appointment Fee</small><div id="appointmentFeeDisplay">₹0</div></div>
+              <div><small style="color:var(--muted);">Advance To Pay Now</small><div id="advanceDisplay">₹0</div></div>
+              <div><small style="color:var(--muted);">Total</small><div id="appointmentTotalDisplay">₹0</div></div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Request Appointment</button>
+              <a class="btn btn-ghost" href="#doctors">See Doctors</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+
+      <!-- CPR Toggle Controller (hidden) -->
+      <input type="checkbox" id="cpr-toggle" class="visually-hidden" aria-hidden="true" />
+
+      <!-- CPR Detailed Guide -->
+      <section id="cpr-guide" class="section guide">
+        <div class="container">
+          <div class="guide-header">
+            <span class="pill">Guide</span>
+            <h2>CPR Basics — Adult</h2>
+            <p class="section-lead">This is an educational overview. Always follow local protocols and certified training.</p>
+          </div>
+
+          <div class="guide-body">
+            <ol class="steps">
+              <li>
+                <strong>Check scene safety</strong> and put on gloves if available.
+              </li>
+              <li>
+                <strong>Check responsiveness</strong> by tapping shoulders and shouting.
+              </li>
+              <li>
+                <strong>Call emergency services (108)</strong> or ask someone to call and bring an AED.
+              </li>
+              <li>
+                <strong>Open airway</strong> with head-tilt/chin-lift. <em>Look, listen, and feel</em> for normal breathing (≤10 seconds).
+              </li>
+              <li>
+                <strong>Begin chest compressions</strong>: center of chest, 2 inches (5 cm) deep, rate 100–120/min, full recoil.
+              </li>
+              <li>
+                <strong>Give rescue breaths</strong> if trained: 30 compressions + 2 breaths, each over 1 second with chest rise.
+              </li>
+              <li>
+                <strong>Use an AED</strong> as soon as available; follow prompts. Minimize interruptions to compressions.
+              </li>
+              <li>
+                Continue cycles until <strong>help arrives</strong>, the person shows signs of life, or you are unable to continue.
+              </li>
+            </ol>
+
+            <div class="note warning">
+              <strong>Important:</strong> For children/infants, technique and depths differ. Hands-only CPR is recommended for untrained bystanders.
+            </div>
+          </div>
+
+          <!-- CPR Video embedded at the bottom of the guide -->
+          <div class="guide-video">
+            <h3 style="margin-bottom:8px;">Watch: Hands-Only CPR</h3>
+            <div class="video-frame">
+              <iframe
+                src="https://www.youtube.com/embed/M4ACYp75mjU?rel=0"
+                title="How to Perform Hands-Only CPR"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="guide-actions">
+            <a class="btn btn-outline back-link" href="#info">← Back to Emergency Info</a>
+            <label for="cpr-toggle" class="btn btn-ghost" style="cursor:pointer;">Close guide</label>
+            <a class="btn btn-primary" href="tel:108">Call 108</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Info Cards -->
+      <section id="info" class="section info">
+        <div class="container">
+          <h2>Immediate First Aid Guides</h2>
+          <p class="section-lead">Quick, lifesaving steps you can follow before help arrives.</p>
+
+          <div class="grid cards">
+            <article class="card">
+              <h3>CPR Basics</h3>
+              <p>Check responsiveness, call emergency services, begin chest compressions at 100–120/min.</p>
+              <label for="cpr-toggle" class="link" style="cursor:pointer;">CPR Guidelines (with video) →</label>
+            </article>
+
+            <article class="card">
+              <h3>Severe Bleeding</h3>
+              <p>Apply firm pressure with a clean cloth, elevate if possible, avoid removing soaked dressings.</p>
+              <a href="#bleeding-guide" class="link">Read full guide →</a>
+            </article>
+
+            <article class="card">
+              <h3>Stroke (FAST)</h3>
+              <p>Face drooping, Arm weakness, Speech difficulty — Time to call emergency services immediately.</p>
+              <a href="#stroke-guide" class="link">Read full guide →</a>
+            </article>
+
+            <article class="card">
+              <h3>Allergic Reaction</h3>
+              <p>Use epinephrine if prescribed, call emergency services, lie down and raise legs if dizzy.</p>
+              <a href="#allergy-guide" class="link">Read full guide →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Video Call (Mock UI) -->
+      <section id="video-call" class="section video">
+        <div class="container">
+          <h2>Video Call with a Doctor</h2>
+          <p class="section-lead">Preview of a secure call interface. This is a visual mock using HTML & CSS only.</p>
+
+          <div class="video-layout">
+            <div class="video-stage" role="img" aria-label="Doctor on call">
+              <div class="pip" aria-hidden="true"></div>
+            </div>
+            <div class="controls">
+              <button class="ctrl danger" aria-label="End Call">⛔</button>
+              <button class="ctrl" aria-label="Toggle Mic">🎙️</button>
+              <button class="ctrl" aria-label="Toggle Camera">🎥</button>
+              <button class="ctrl" aria-label="Share Screen">🖥️</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chat (Mock UI) -->
+      <section id="chat" class="section chat">
+        <div class="container">
+          <h2>Chat with a Doctor</h2>
+          <p class="section-lead">Secure, real-time conversation preview. This is a static mock.</p>
+
+          <div class="chat-window" role="region" aria-label="Doctor chat window">
+            <div class="messages">
+              <div class="msg msg-in">
+                <span class="avatar" aria-hidden="true">👩‍⚕️</span>
+                <div class="bubble">
+                  Hello! I’m Dr. Lee. How can I assist you today?
+                  <span class="time">09:12</span>
+                </div>
+              </div>
+              <div class="msg msg-out">
+                <div class="bubble">
+                  I’m having chest discomfort and shortness of breath.
+                  <span class="time">09:13</span>
+                </div>
+              </div>
+              <div class="msg msg-in">
+                <span class="avatar" aria-hidden="true">👩‍⚕️</span>
+                <div class="bubble">
+                  Please call 108 immediately if the pain is severe. Are you sweating or feeling faint?
+                  <span class="time">09:13</span>
+                </div>
+              </div>
+            </div>
+            <div class="composer">
+              <input type="text" placeholder="Type your message... (mock)" aria-label="Type your message" />
+              <button class="btn btn-primary" type="button" aria-label="Send message">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Donations -->
+      <section id="donation" class="section donation">
+        <div class="container">
+          <h2>Donate to Save Lives</h2>
+          <p class="section-lead">Choose how you’d like to contribute — pledge an organ or donate blood.</p>
+          <div class="grid cards donation-cards">
+            <article class="card">
+              <h3>Organ Donation</h3>
+              <p>View organs you can pledge and learn what each donation means.</p>
+              <a class="link" href="#organ-donate">Explore organs (modal) →</a>
+              <br/>
+              <a class="link" href="#organ-pledge">Fill inline form →</a>
+            </article>
+            <article class="card">
+              <h3>Blood Donation</h3>
+              <p>Select your blood group and register your intent to donate.</p>
+              <a class="link" href="#blood-donate">Select blood group →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inline Organ Pledge (fallback to modal) -->
+      <section id="organ-pledge" class="section">
+        <div class="container">
+          <h2>Pledge an Organ (Inline)</h2>
+          <p class="section-lead">If the modal doesn’t open on your device, use this inline form to pledge.</p>
+          <form id="organFormInline" class="form" action="#" method="get" aria-label="Organ donation form (inline)">
+            <div class="note warning" role="note" aria-live="polite">
+              <strong>Ethics:</strong> Pledges are voluntary and altruistic. Buying or selling human organs is illegal and strictly prohibited.
+            </div>
+            <div class="organ-grid" role="group" aria-label="Select an organ">
+              <label class="organ-card">
+                <input class="visually-hidden" type="radio" name="organ" value="Heart" required>
+                <div class="emoji" aria-hidden="true">❤️</div>
+                <h4>Heart</h4>
+                <p class="blurb">Restores life for patients with end-stage heart failure.</p>
+              </label>
+              <label class="organ-card">
+                <input class="visually-hidden" type="radio" name="organ" value="Lungs" required>
+                <div class="emoji" aria-hidden="true">🫁</div>
+                <h4>Lungs</h4>
+                <p class="blurb">Enables breathing for those with severe lung disease.</p>
+              </label>
+              <label class="organ-card">
+                <input class="visually-hidden" type="radio" name="organ" value="Kidneys" required>
+                <div class="emoji" aria-hidden="true">🩺</div>
+                <h4>Kidneys</h4>
+                <p class="blurb">Frees patients from dialysis and improves quality of life.</p>
+              </label>
+              <label class="organ-card">
+                <input class="visually-hidden" type="radio" name="organ" value="Liver" required>
+                <div class="emoji" aria-hidden="true">🧬</div>
+                <h4>Liver</h4>
+                <p class="blurb">Supports vital metabolism; lifesaving for liver failure.</p>
+              </label>
+              <label class="organ-card">
+                <input class="visually-hidden" type="radio" name="organ" value="Corneas" required>
+                <div class="emoji" aria-hidden="true">👁️</div>
+                <h4>Corneas</h4>
+                <p class="blurb">Restores sight through corneal transplantation.</p>
+              </label>
+              <label class="organ-card">
+                <input class="visually-hidden" type="radio" name="organ" value="Tissues" required>
+                <div class="emoji" aria-hidden="true">🦴</div>
+                <h4>Tissues</h4>
+                <p class="blurb">Bone, skin, and tendons help countless surgical needs.</p>
+              </label>
+            </div>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="form-field">
+                <label for="organNameInline">Full Name</label>
+                <input id="organNameInline" name="name" type="text" required placeholder="Your name" />
+              </div>
+              <div class="form-field">
+                <label for="organPhoneInline">Phone</label>
+                <input id="organPhoneInline" name="phone" type="tel" required placeholder="999-999-9999" />
+              </div>
+              <div class="form-field">
+                <label for="organCityInline">City</label>
+                <input id="organCityInline" name="city" type="text" required placeholder="Your city" />
+              </div>
+              <div class="form-field">
+                <label for="organEmailInline">Email</label>
+                <input id="organEmailInline" name="email" type="email" placeholder="you@example.com" />
+              </div>
+              <div class="form-field">
+                <label for="organDonationAmountInline">Donation Amount (INR)</label>
+                <input id="organDonationAmountInline" name="donationAmount" type="number" min="0" step="1" placeholder="0" />
+              </div>
+            </div>
+            <div class="form-span" style="margin-top:8px; border-top:1px solid var(--border-glass); padding-top:8px; display:flex; justify-content:flex-end;">
+              <div><small style="color:var(--muted);">Donation Amount</small><div id="organDonationDisplayInline">₹0</div></div>
+            </div>
+            <div class="form-actions">
+              <a class="btn btn-ghost" href="#donation">Back</a>
+              <button class="btn btn-primary" type="submit">Pledge Organ</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Hospital Address & Location Map -->
+      <section id="contact-summary" class="section">
+        <div class="container">
+          <h2>Our Location</h2>
+          <p class="section-lead">Visit or reach us quickly in emergencies.</p>
+          <div class="grid cards" style="grid-template-columns: 1fr 1.5fr; gap: 18px;">
+            <article class="card">
+              <h3>Hospital Address</h3>
+              <p><strong>SVIMS</strong><br/>Alipiri Road, Tirupati-517501, Andhra Pradesh, India</p>
+              <p><strong>Phone:</strong> 0877-2287777, 2286126</p>
+              <p><strong>Email:</strong> svimshosp@yahoo.com</p>
+              <div class="form-actions">
+                <a class="btn btn-outline" href="https://svimstpt.ap.nic.in/#" target="_blank" rel="noopener">Visit SVIMS</a>
+                <a class="btn btn-primary" href="emergency-booking.html">Go to Emergency Booking</a>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Map</h3>
+              <img src="https://staticmap.openstreetmap.de/staticmap.php?center=13.6289,79.4192&zoom=14&size=800x400&markers=13.6289,79.4192,red-pushpin" alt="Map showing SVIMS location in Tirupati" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow);" />
+              <p style="margin-top:8px; color: var(--muted);">Static preview map (OpenStreetMap). Click below to open in Google Maps.</p>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=SVIMS+Alipiri+Road+Tirupati" target="_blank" rel="noopener">Open in Google Maps</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+
+    <footer id="contact" class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional in-person care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="#info">First Aid Guides</a></li>
+          <li><a href="#video-call">Video Call</a></li>
+          <li><a href="#chat">Chat</a></li>
+        </ul>
+      </div>
+      
+    </footer>
+  
+  <!-- Sign In Modal removed per request -->
+
+  <!-- Organ Donation Modal (CSS-only) -->
+  <section id="organ-donate" class="modal" aria-labelledby="organ-donate-title" role="dialog" aria-modal="true">
+    <div class="dialog" tabindex="-1">
+      <a class="close" href="#" aria-label="Close">×</a>
+      <h3 id="organ-donate-title">Pledge an Organ</h3>
+      <p class="section-lead">Select an organ and enter your details to pledge. Your pledge will appear on the page.</p>
+      <form id="organForm" class="form" action="#" method="get" aria-label="Organ donation form">
+        <div class="note warning" role="note" aria-live="polite">
+          <strong>Ethics:</strong> Pledges are voluntary and altruistic. Buying or selling human organs is illegal and strictly prohibited.
+        </div>
+        <div class="organ-grid" role="group" aria-label="Select an organ">
+          <label class="organ-card">
+            <input class="visually-hidden" type="radio" name="organ" value="Heart" required>
+            <div class="emoji" aria-hidden="true">❤️</div>
+            <h4>Heart</h4>
+            <p class="blurb">Restores life for patients with end-stage heart failure.</p>
+          </label>
+          <label class="organ-card">
+            <input class="visually-hidden" type="radio" name="organ" value="Lungs" required>
+            <div class="emoji" aria-hidden="true">🫁</div>
+            <h4>Lungs</h4>
+            <p class="blurb">Enables breathing for those with severe lung disease.</p>
+          </label>
+          <label class="organ-card">
+            <input class="visually-hidden" type="radio" name="organ" value="Kidneys" required>
+            <div class="emoji" aria-hidden="true">🩺</div>
+            <h4>Kidneys</h4>
+            <p class="blurb">Frees patients from dialysis and improves quality of life.</p>
+          </label>
+          <label class="organ-card">
+            <input class="visually-hidden" type="radio" name="organ" value="Liver" required>
+            <div class="emoji" aria-hidden="true">🧬</div>
+            <h4>Liver</h4>
+            <p class="blurb">Supports vital metabolism; lifesaving for liver failure.</p>
+          </label>
+          <label class="organ-card">
+            <input class="visually-hidden" type="radio" name="organ" value="Corneas" required>
+            <div class="emoji" aria-hidden="true">👁️</div>
+            <h4>Corneas</h4>
+            <p class="blurb">Restores sight through corneal transplantation.</p>
+          </label>
+          <label class="organ-card">
+            <input class="visually-hidden" type="radio" name="organ" value="Tissues" required>
+            <div class="emoji" aria-hidden="true">🦴</div>
+            <h4>Tissues</h4>
+            <p class="blurb">Bone, skin, and tendons help countless surgical needs.</p>
+          </label>
+        </div>
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="form-field">
+            <label for="organName">Full Name</label>
+            <input id="organName" name="name" type="text" required placeholder="Your name" />
+          </div>
+          <div class="form-field">
+            <label for="organPhone">Phone</label>
+            <input id="organPhone" name="phone" type="tel" required placeholder="999-999-9999" />
+          </div>
+          <div class="form-field">
+            <label for="organCity">City</label>
+            <input id="organCity" name="city" type="text" required placeholder="Your city" />
+          </div>
+          <div class="form-field">
+            <label for="organEmail">Email</label>
+            <input id="organEmail" name="email" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="form-field">
+            <label for="organDonationAmount">Donation Amount (INR)</label>
+            <input id="organDonationAmount" name="donationAmount" type="number" min="0" step="1" placeholder="0" />
+          </div>
+        </div>
+        <div class="form-span" style="margin-top:8px; border-top:1px solid var(--border-glass); padding-top:8px; display:flex; justify-content:flex-end;">
+          <div><small style="color:var(--muted);">Donation Amount</small><div id="organDonationDisplay">₹0</div></div>
+        </div>
+        <div class="form-actions">
+          <a class="btn btn-ghost" href="#donation">Back</a>
+          <button class="btn btn-primary" type="submit">Pledge Organ</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Blood Donation Modal (CSS-only) -->
+  <section id="blood-donate" class="modal" aria-labelledby="blood-donate-title" role="dialog" aria-modal="true">
+    <div class="dialog" tabindex="-1">
+      <a class="close" href="#" aria-label="Close">×</a>
+      <h3 id="blood-donate-title">Select Your Blood Group</h3>
+      <form id="bloodForm" class="tiles" action="#" method="get" aria-label="Blood group form">
+        <div class="note warning" role="note" aria-live="polite" style="margin-bottom:10px;">
+          <strong>Ethics:</strong> Blood donations are not for sale. Registering here is a pledge to donate without compensation.
+        </div>
+        <fieldset>
+          <legend class="visually-hidden">Blood groups</legend>
+          <div class="tiles-grid">
+            <input class="tile-input" type="radio" name="blood" id="bg-ap" value="A+">
+            <label class="tile" for="bg-ap">A+</label>
+            <input class="tile-input" type="radio" name="blood" id="bg-am" value="A-">
+            <label class="tile" for="bg-am">A-</label>
+            <input class="tile-input" type="radio" name="blood" id="bg-bp" value="B+">
+            <label class="tile" for="bg-bp">B+</label>
+            <input class="tile-input" type="radio" name="blood" id="bg-bm" value="B-">
+            <label class="tile" for="bg-bm">B-</label>
+            <input class="tile-input" type="radio" name="blood" id="bg-abp" value="AB+">
+            <label class="tile" for="bg-abp">AB+</label>
+            <input class="tile-input" type="radio" name="blood" id="bg-abm" value="AB-">
+            <label class="tile" for="bg-abm">AB-</label>
+            <input class="tile-input" type="radio" name="blood" id="bg-op" value="O+">
+            <label class="tile" for="bg-op">O+</label>
+            <input class="tile-input" type="radio" name="blood" id="bg-om" value="O-">
+            <label class="tile" for="bg-om">O-</label>
+          </div>
+        </fieldset>
+        <div class="form-grid" style="margin-top:12px;">
+          <div class="form-field">
+            <label for="bloodName">Full Name</label>
+            <input id="bloodName" name="name" type="text" required placeholder="Your name" />
+          </div>
+          <div class="form-field">
+            <label for="bloodPhone">Phone</label>
+            <input id="bloodPhone" name="phone" type="tel" required placeholder="999-999-9999" />
+          </div>
+          <div class="form-field">
+            <label for="bloodCity">City</label>
+            <input id="bloodCity" name="city" type="text" required placeholder="Your city" />
+          </div>
+          <div class="form-field">
+            <label for="bloodEmail">Email</label>
+            <input id="bloodEmail" name="email" type="email" placeholder="you@example.com" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <a class="btn btn-ghost" href="#donation">Back</a>
+          <button class="btn btn-primary" type="submit">Register Donation</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Sign Up Modal removed per request -->
+  <script>
+    (function() {
+      // Utilities: localStorage JSON helpers
+      const store = {
+        get(key, fallback) {
+          try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+        },
+        set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+      };
+
+      // Currency formatter (INR)
+      const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
+
+      // Derive fee by doctor specialization/name keywords
+      function getFeeForDoctor(docName) {
+        const s = (docName || '').toLowerCase();
+        if (!s) return 500;
+        if (s.includes('surgeon')) return 1500;
+        if (s.includes('oncolog')) return 1600;
+        if (s.includes('neurolog')) return 1500;
+        if (s.includes('cardio')) return 1200;
+        if (s.includes('gastro')) return 1200;
+        if (s.includes('endocr')) return 1100;
+        if (s.includes('gynec') || s.includes('obstet')) return 1000;
+        if (s.includes('specialist')) return 1000;
+        if (s.includes('internal')) return 900;
+        if (s.includes('ortho') || s.includes('orthopedic')) return 900;
+        if (s.includes('pulmon')) return 900;
+        if (s.includes('pediatric')) return 800;
+        if (s.includes('ent') || s.includes('otolaryng')) return 800;
+        if (s.includes('dermatolog')) return 700;
+        if (s.includes('ophthal') || s.includes('eye')) return 700;
+        if (s.includes('general')) return 500;
+        return 500; // default
+      }
+
+      // Build doctor list from cards and populate select
+      function collectDoctors() {
+        const items = Array.from(document.querySelectorAll('.doctors-grid .doctor')).map(card => {
+          const name = card.querySelector('h3')?.textContent?.trim() || '';
+          const info = card.querySelector('p')?.textContent?.trim() || '';
+          return info ? `${name} (${info.split('•')[0].trim()})` : name;
+        }).filter(Boolean);
+        return Array.from(new Set(items)); // unique
+      }
+
+      function populateDoctorSelect() {
+        const select = document.getElementById('doctor');
+        if (!select) return;
+        const existing = Array.from(select.options).map(o => o.textContent);
+        if (existing.length > 1) return; // already populated
+        for (const d of collectDoctors()) {
+          const opt = document.createElement('option');
+          opt.value = d; opt.textContent = d;
+          select.appendChild(opt);
+        }
+      }
+
+      // Patients rendering
+      function renderPatients(filter = '') {
+        const tbody = document.querySelector('#patients tbody');
+        if (!tbody) return;
+        const all = store.get('patients', []);
+        const q = filter.trim().toLowerCase();
+        const items = q
+          ? all.filter(p => `${p.name} ${p.email} ${p.phone} ${p.doctor}`.toLowerCase().includes(q))
+          : all;
+        tbody.innerHTML = '';
+        for (const p of items) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${p.name}</td>
+            <td>${p.email}</td>
+            <td>${p.phone}</td>
+            <td>${p.doctor}</td>
+            <td>${p.date}</td>
+            <td>${p.time}</td>
+            <td>${inr.format(Math.max(0, Number(p.fee || 0)))}</td>`;
+          tbody.appendChild(tr);
+        }
+        const totalEl = document.getElementById('patients-total');
+        if (totalEl) totalEl.textContent = String(all.length);
+        updateCounts();
+      }
+
+      // Stats and counts
+      function updateCounts() {
+        const doctorCount = document.querySelectorAll('.doctors-grid .doctor').length;
+        const patientCount = (store.get('patients', [])).length;
+        const apptCount = Number(localStorage.getItem('appt-count') || '0');
+        const dEl = document.getElementById('count-doctors');
+        const pEl = document.getElementById('count-patients');
+        const aEl = document.getElementById('count-appts');
+        if (dEl) dEl.textContent = doctorCount;
+        if (pEl) pEl.textContent = patientCount;
+        if (aEl) aEl.textContent = apptCount;
+      }
+
+      // Handle appointment form submit
+      function setupAppointmentForm() {
+        const form = document.querySelector('form[aria-label="Appointment form"]');
+        if (!form) return;
+        // Live summary updates
+        const feeInput = document.getElementById('appointmentFee');
+        const advInput = document.getElementById('advanceAmount');
+        const feeDisplay = document.getElementById('appointmentFeeDisplay');
+        const advDisplay = document.getElementById('advanceDisplay');
+        const totalDisplay = document.getElementById('appointmentTotalDisplay');
+        function computeDefaultAdvance(fee) {
+          // Default: 20% of fee, min 100, max fee
+          const pct = Math.ceil(fee * 0.2);
+          return Math.min(fee, Math.max(0, Math.max(100, pct)));
+        }
+        function updateApptSummary(fromFeeChange = false) {
+          const fee = Math.max(0, Math.floor(Number(feeInput?.value || 0)));
+          // If fee changed and advance empty or greater than fee, reset to default
+          let adv = Math.max(0, Math.floor(Number(advInput?.value || 0)));
+          if (fromFeeChange && (isNaN(adv) || adv === 0 || adv > fee)) {
+            const def = computeDefaultAdvance(fee);
+            if (advInput) advInput.value = String(def);
+            adv = def;
+          }
+          if (adv > fee) {
+            adv = fee;
+            if (advInput) advInput.value = String(adv);
+          }
+          if (feeDisplay) feeDisplay.textContent = inr.format(fee);
+          if (advDisplay) advDisplay.textContent = inr.format(adv);
+          if (totalDisplay) totalDisplay.textContent = inr.format(fee);
+        }
+        feeInput?.addEventListener('input', () => updateApptSummary(true));
+        advInput?.addEventListener('input', () => updateApptSummary(false));
+        updateApptSummary();
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const data = new FormData(form);
+          const feeVal = Math.max(0, Math.floor(Number(data.get('appointmentFee') || 0)));
+          const advVal = Math.max(0, Math.floor(Number(data.get('advanceAmount') || 0)));
+          if (feeVal <= 0) { alert('Please enter a valid appointment fee.'); return; }
+          if (advVal <= 0) { alert('Please pay some advance amount to book the appointment.'); return; }
+          if (advVal > feeVal) { alert('Advance cannot exceed the appointment fee.'); return; }
+          const entry = {
+            name: data.get('fullName')?.toString().trim() || '',
+            email: data.get('email')?.toString().trim() || '',
+            phone: data.get('phone')?.toString().trim() || '',
+            doctor: data.get('doctor')?.toString().trim() || '',
+            date: data.get('date')?.toString() || '',
+            time: data.get('time')?.toString() || '',
+            notes: data.get('notes')?.toString().trim() || '',
+            fee: feeVal,
+            advance: advVal,
+            paid: true
+          };
+          const patients = store.get('patients', []);
+          patients.unshift(entry);
+          store.set('patients', patients);
+          const current = Number(localStorage.getItem('appt-count') || '0');
+          localStorage.setItem('appt-count', String(current + 1));
+          renderPatients(document.getElementById('patient-search')?.value || '');
+          form.reset();
+          updateApptSummary();
+          // Navigate to patients list to confirm
+          location.hash = '#patients';
+          showToast('Appointment requested and advance recorded');
+        });
+      }
+
+      // Clicking "Book Appointment" on a doctor pre-fills the select and scrolls to form
+      function setupDoctorCTA() {
+        const select = document.getElementById('doctor');
+        document.querySelectorAll('.doctors-grid .doctor .btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const card = e.currentTarget.closest('.doctor');
+            const name = card?.querySelector('h3')?.textContent?.trim() || '';
+            const info = card?.querySelector('p')?.textContent?.trim() || '';
+            const doc = info ? `${name} (${info.split('•')[0].trim()})` : name;
+            if (select) {
+              populateDoctorSelect();
+              select.value = doc;
+              if (!select.value) { // if not matched due to formatting, add it
+                const opt = document.createElement('option');
+                opt.value = doc; opt.textContent = doc; select.appendChild(opt); select.value = doc;
+              }
+              // Auto-fill fee for selected doctor and update summary
+              const feeInputEl = document.getElementById('appointmentFee');
+              if (feeInputEl) {
+                feeInputEl.value = String(getFeeForDoctor(doc));
+                feeInputEl.dispatchEvent(new Event('input', { bubbles: true }));
+              }
+            }
+            // Visual highlight on selected card
+            document.querySelectorAll('.doctors-grid .doctor').forEach(c => c.classList.remove('selected'));
+            if (card) card.classList.add('selected');
+            location.hash = '#appointments';
+          });
+        });
+      }
+
+      // Highlight doctor card when changing the select dropdown
+      function setupDoctorSelectHighlight() {
+        const select = document.getElementById('doctor');
+        if (!select) return;
+        select.addEventListener('change', () => {
+          const value = select.value;
+          // remove previous highlights
+          document.querySelectorAll('.doctors-grid .doctor').forEach(c => c.classList.remove('selected'));
+          if (!value) return;
+          // try to find a card whose name is contained in the select value
+          const cards = Array.from(document.querySelectorAll('.doctors-grid .doctor'));
+          const match = cards.find(c => {
+            const name = c.querySelector('h3')?.textContent?.trim() || '';
+            return value.includes(name);
+          });
+          if (match) match.classList.add('selected');
+          // Auto-fill fee for selected doctor and update summary
+          const feeInputEl = document.getElementById('appointmentFee');
+          if (feeInputEl) {
+            feeInputEl.value = String(getFeeForDoctor(value));
+            feeInputEl.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        });
+      }
+
+      // Search
+      function setupSearch() {
+        const input = document.getElementById('patient-search');
+        if (!input) return;
+        input.addEventListener('input', () => renderPatients(input.value));
+      }
+
+      // ===== Donors (Organ & Blood) =====
+      function renderOrganDonors(filter = '', highlightId = null) {
+        const rows = document.getElementById('organ-rows');
+        if (!rows) return;
+        const all = store.get('organ-donors', []);
+        const q = filter.trim().toLowerCase();
+        const items = q ? all.filter(d => `${d.name} ${d.city} ${d.organ}`.toLowerCase().includes(q)) : all;
+        rows.innerHTML = '';
+        for (const d of items) {
+          const tr = document.createElement('tr');
+          tr.dataset.id = d.id || '';
+          tr.innerHTML = `
+            <td>${d.name}</td>
+            <td>${d.phone}</td>
+            <td>${d.city}</td>
+            <td>${d.organ}</td>
+            <td>${inr.format(Math.max(0, Number(d.amount || 0)))}</td>`;
+          rows.appendChild(tr);
+        }
+        if (items.length === 0) {
+          const tr = document.createElement('tr');
+          tr.className = 'empty-row';
+          tr.innerHTML = `<td colspan="5">No matches found</td>`;
+          rows.appendChild(tr);
+        }
+        const totalEl = document.getElementById('organ-total');
+        if (totalEl) totalEl.textContent = String(all.length);
+        if (highlightId) {
+          const el = rows.querySelector(`tr[data-id="${highlightId}"]`) || rows.querySelector('tr');
+          if (el) {
+            el.classList.add('row-flash');
+            setTimeout(() => el.classList.remove('row-flash'), 2200);
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      function renderBloodDonors(filter = '', highlightId = null) {
+        const rows = document.getElementById('blood-rows');
+        if (!rows) return;
+        const all = store.get('blood-donors', []);
+        const q = filter.trim().toLowerCase();
+        const items = q ? all.filter(d => `${d.name} ${d.city} ${d.group}`.toLowerCase().includes(q)) : all;
+        rows.innerHTML = '';
+        for (const d of items) {
+          const tr = document.createElement('tr');
+          tr.dataset.id = d.id || '';
+          tr.innerHTML = `
+            <td>${d.name}</td>
+            <td>${d.phone}</td>
+            <td>${d.city}</td>
+            <td>${d.group}</td>`;
+          rows.appendChild(tr);
+        }
+        if (items.length === 0) {
+          const tr = document.createElement('tr');
+          tr.className = 'empty-row';
+          tr.innerHTML = `<td colspan="4">No matches found</td>`;
+          rows.appendChild(tr);
+        }
+        const totalEl = document.getElementById('blood-total');
+        if (totalEl) totalEl.textContent = String(all.length);
+        if (highlightId) {
+          const el = rows.querySelector(`tr[data-id="${highlightId}"]`) || rows.querySelector('tr');
+          if (el) {
+            el.classList.add('row-flash');
+            setTimeout(() => el.classList.remove('row-flash'), 2200);
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+
+      function setupOrganForm() {
+        const forms = [
+          document.getElementById('organForm'),
+          document.getElementById('organFormInline')
+        ].filter(Boolean);
+        if (forms.length === 0) return;
+        // Live donation amount displays
+        function updateOrganDisplays() {
+          const v1 = Math.max(0, Math.floor(Number(document.getElementById('organDonationAmount')?.value || 0)));
+          const v2 = Math.max(0, Math.floor(Number(document.getElementById('organDonationAmountInline')?.value || 0)));
+          const d1 = document.getElementById('organDonationDisplay');
+          const d2 = document.getElementById('organDonationDisplayInline');
+          if (d1) d1.textContent = inr.format(v1);
+          if (d2) d2.textContent = inr.format(v2);
+        }
+        document.getElementById('organDonationAmount')?.addEventListener('input', updateOrganDisplays);
+        document.getElementById('organDonationAmountInline')?.addEventListener('input', updateOrganDisplays);
+        updateOrganDisplays();
+        forms.forEach((form) => {
+          form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fd = new FormData(form);
+            const organ = fd.get('organ')?.toString() || '';
+            if (!organ) { showToast('Please select an organ'); return; }
+            const entry = {
+              id: `o-${Date.now()}-${Math.floor(Math.random()*1000)}`,
+              organ,
+              name: fd.get('name')?.toString().trim() || '',
+              phone: fd.get('phone')?.toString().trim() || '',
+              city: fd.get('city')?.toString().trim() || '',
+              email: fd.get('email')?.toString().trim() || '',
+              amount: Math.max(0, Math.floor(Number(fd.get('donationAmount') || 0)))
+            };
+            const donors = store.get('organ-donors', []);
+            donors.unshift(entry);
+            store.set('organ-donors', donors);
+            renderOrganDonors(document.getElementById('organ-search')?.value || '', entry.id);
+            form.reset();
+            updateOrganDisplays();
+            location.hash = '#donors';
+            showToast('Organ pledge registered');
+          });
+        });
+      }
+
+      // Ensure organ cards show a selected state even if :has() is unsupported
+      function setupOrganCardSelection() {
+        const scopes = ['#organ-donate', '#organ-pledge'];
+        scopes.forEach(scope => {
+          document.querySelectorAll(`${scope} .organ-card input[type="radio"][name="organ"]`).forEach(input => {
+            input.addEventListener('change', (e) => {
+              const current = e.currentTarget;
+              const label = current.closest('.organ-card');
+              if (!label) return;
+              // clear others in this group/scope
+              document.querySelectorAll(`${scope} .organ-card`).forEach(c => c.classList.remove('is-selected'));
+              // mark selected
+              label.classList.add('is-selected');
+            });
+          });
+        });
+      }
+
+      function setupBloodForm() {
+        const form = document.getElementById('bloodForm');
+        if (!form) return;
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const fd = new FormData(form);
+          const group = fd.get('blood')?.toString() || '';
+          if (!group) return; // must select group
+          const entry = {
+            id: `b-${Date.now()}-${Math.floor(Math.random()*1000)}`,
+            group,
+            name: fd.get('name')?.toString().trim() || '',
+            phone: fd.get('phone')?.toString().trim() || '',
+            city: fd.get('city')?.toString().trim() || '',
+            email: fd.get('email')?.toString().trim() || ''
+          };
+          const donors = store.get('blood-donors', []);
+          donors.unshift(entry);
+          store.set('blood-donors', donors);
+          renderBloodDonors(document.getElementById('blood-search')?.value || '', entry.id);
+          form.reset();
+          location.hash = '#donors';
+          showToast('Blood donation registered');
+        });
+      }
+
+
+      function setupDonorSearch() {
+        const o = document.getElementById('organ-search');
+        if (o) o.addEventListener('input', () => renderOrganDonors(o.value));
+        const b = document.getElementById('blood-search');
+        if (b) b.addEventListener('input', () => renderBloodDonors(b.value));
+        const rdo = document.getElementById('organ-donors-refresh');
+        if (rdo) rdo.addEventListener('click', () => renderOrganDonors(document.getElementById('organ-search')?.value || ''));
+        const rdb = document.getElementById('blood-donors-refresh');
+        if (rdb) rdb.addEventListener('click', () => renderBloodDonors(document.getElementById('blood-search')?.value || ''));
+      }
+
+      // Toast helper
+      function showToast(text) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = text;
+        el.hidden = false;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => {
+          el.classList.remove('show');
+          // hide after transition
+          setTimeout(() => { el.hidden = true; el.textContent = ''; }, 250);
+        }, 2500);
+      }
+
+      // Accessibility: focus modal dialog on open
+      function focusModalDialog() {
+        const id = location.hash.replace('#','');
+        if (!id) return;
+        if (id === 'organ-donate' || id === 'blood-donate') {
+          const dlg = document.querySelector(`#${id} .dialog`);
+          if (dlg) setTimeout(() => dlg.focus(), 0);
+        }
+        // Close mobile menu if open when navigating
+        const menu = document.getElementById('menu-toggle');
+        if (menu && menu.checked) menu.checked = false;
+      }
+      window.addEventListener('hashchange', focusModalDialog);
+
+      // Init
+      populateDoctorSelect();
+      setupAppointmentForm();
+      setupDoctorCTA();
+      setupDoctorSelectHighlight();
+      setupSearch();
+      setupOrganCardSelection();
+      setupOrganForm();
+      setupBloodForm();
+      setupDonorSearch();
+      renderPatients('');
+      renderOrganDonors('');
+      renderBloodDonors('');
+      updateCounts();
+      focusModalDialog();
+    })();
+  </script>
+  <!-- Toast for lightweight confirmations -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Translation System -->
+  <script>
+    (function() {
+      // Translation data
+      const translations = {
+        en: {
+          nav: {
+            home: "Home",
+            emergency_info: "Emergency Info",
+            doctors: "Doctors",
+            appointments: "Appointments",
+            donations: "Donations",
+            emergency_booking: "Emergency Booking",
+            organ_pledge: "Organ Pledge",
+            blood_pledge: "Blood Pledge",
+            patients: "Patients",
+            video_call: "Video Call",
+            chat: "Chat",
+            contact: "Contact"
+          },
+          hero: {
+            description: "Get quick guidance, learn critical first-aid steps, and connect with a doctor via video or chat. In life's urgent moments, every second matters.",
+            call_108: "Call 108",
+            video_call: "Start Video Call",
+            chat: "Open Chat",
+            disclaimer: "If you are in immediate danger, call your local emergency number."
+          },
+          tracking: {
+            title: "Live Ambulance Tracking",
+            description: "Real-time tracking of your dispatched ambulance. Monitor location, ETA, and driver information."
+          }
+        },
+        hi: {
+          nav: {
+            home: "होम",
+            emergency_info: "आपातकालीन जानकारी",
+            doctors: "डॉक्टर",
+            appointments: "अपॉइंटमेंट",
+            donations: "दान",
+            emergency_booking: "आपातकालीन बुकिंग",
+            organ_pledge: "अंग दान",
+            blood_pledge: "रक्त दान",
+            patients: "रोगी",
+            video_call: "वीडियो कॉल",
+            chat: "चैट",
+            contact: "संपर्क"
+          },
+          hero: {
+            description: "त्वरित मार्गदर्शन प्राप्त करें, महत्वपूर्ण प्राथमिक चिकित्सा चरण सीखें, और वीडियो या चैट के माध्यम से डॉक्टर से जुड़ें। जीवन के जरूरी क्षणों में, हर सेकंड मायने रखता है।",
+            call_108: "108 पर कॉल करें",
+            video_call: "वीडियो कॉल शुरू करें",
+            chat: "चैट खोलें",
+            disclaimer: "यदि आप तत्काल खतरे में हैं, तो अपने स्थानीय आपातकालीन नंबर पर कॉल करें।"
+          },
+          tracking: {
+            title: "लाइव एम्बुलेंस ट्रैकिंग",
+            description: "आपके भेजे गए एम्बुलेंस का रियल-टाइम ट्रैकिंग। स्थान, ETA और ड्राइवर की जानकारी की निगरानी करें।"
+          }
+        },
+        ta: {
+          nav: {
+            home: "முகப்பு",
+            emergency_info: "அவசர தகவல்",
+            doctors: "மருத்துவர்கள்",
+            appointments: "நேரம் பதிவு",
+            donations: "நன்கொடைகள்",
+            emergency_booking: "அவசர பதிவு",
+            organ_pledge: "உறுப்பு நன்கொடை",
+            blood_pledge: "இரத்த நன்கொடை",
+            patients: "நோயாளிகள்",
+            video_call: "வீடியோ அழைப்பு",
+            chat: "அரட்டை",
+            contact: "தொடர்பு"
+          },
+          hero: {
+            description: "விரைவான வழிகாட்டுதலைப் பெறுங்கள், முக்கியமான முதல் உதவி படிகளைக் கற்றுக்கொள்ளுங்கள், மற்றும் வீடியோ அல்லது அரட்டை மூலம் மருத்துவருடன் இணைக்கவும். வாழ்க்கையின் அவசர தருணங்களில், ஒவ்வொரு வினாடியும் முக்கியமானது.",
+            call_108: "108 ஐ அழைக்கவும்",
+            video_call: "வீடியோ அழைப்பைத் தொடங்கவும்",
+            chat: "அரட்டையைத் திறக்கவும்",
+            disclaimer: "நீங்கள் உடனடி ஆபத்தில் இருந்தால், உங்கள் உள்ளூர் அவசர எண்ணை அழைக்கவும்."
+          },
+          tracking: {
+            title: "நேரடி ஆம்புலன்ஸ் கண்காணிப்பு",
+            description: "உங்கள் அனுப்பப்பட்ட ஆம்புலன்ஸின் நேரடி கண்காணிப்பு. இருப்பிடம், ETA மற்றும் ஓட்டுநர் தகவலைக் கண்காணிக்கவும்."
+          }
+        },
+        te: {
+          nav: {
+            home: "హోమ్",
+            emergency_info: "అత్యవసర సమాచారం",
+            doctors: "వైద్యులు",
+            appointments: "అపాయింట్‌మెంట్‌లు",
+            donations: "దానాలు",
+            emergency_booking: "అత్యవసర బుక్‌యింగ్",
+            organ_pledge: "అవయవ దానం",
+            blood_pledge: "రక్త దానం",
+            patients: "రోగులు",
+            video_call: "వీడియో కాల్",
+            chat: "చాట్",
+            contact: "సంప్రదింపులు"
+          },
+          hero: {
+            description: "త్వరిత మార్గదర్శకత్వాన్ని పొందండి, క్లిష్టమైన మొదటి సహాయ దశలను నేర్చుకోండి, మరియు వీడియో లేదా చాట్ ద్వారా వైద్యుడితో కనెక్ట్ అవండి. జీవితంలోని అత్యవసర క్షణాలలో, ప్రతి సెకను ముఖ్యమైనది.",
+            call_108: "108 ని కాల్ చేయండి",
+            video_call: "వీడియో కాల్ ప్రారంభించండి",
+            chat: "చాట్ తెరవండి",
+            disclaimer: "మీరు తక్షణ ప్రమాదంలో ఉంటే, మీ స్థానిక అత్యవసర నంబర్‌ను కాల్ చేయండి."
+          },
+          tracking: {
+            title: "లైవ్ అంబులెన్స్ ట్రాకింగ్",
+            description: "మీ పంపిన అంబులెన్స్ యొక్క రియల్-టైమ్ ట్రాకింగ్. స్థానం, ETA మరియు డ్రైవర్ సమాచారాన్ని పర్యవేక్షించండి."
+          }
+        }
+      };
+
+      // Current language
+      let currentLanguage = localStorage.getItem('language') || 'en';
+
+      // Initialize language
+      function initLanguage() {
+        const select = document.getElementById('language-select');
+        if (select) {
+          select.value = currentLanguage;
+          select.addEventListener('change', function() {
+            currentLanguage = this.value;
+            localStorage.setItem('language', currentLanguage);
+            translatePage();
+          });
+        }
+        translatePage();
+      }
+
+      // Translate page content
+      function translatePage() {
+        const elements = document.querySelectorAll('[data-translate]');
+        elements.forEach(element => {
+          const key = element.getAttribute('data-translate');
+          const translation = getTranslation(key);
+          if (translation) {
+            element.textContent = translation;
+          }
+        });
+      }
+
+      // Get translation for a key
+      function getTranslation(key) {
+        const keys = key.split('.');
+        let translation = translations[currentLanguage];
+        
+        for (const k of keys) {
+          if (translation && translation[k]) {
+            translation = translation[k];
+          } else {
+            return null;
+          }
+        }
+        
+        return translation;
+      }
+
+      // Initialize when DOM is loaded
+      document.addEventListener('DOMContentLoaded', initLanguage);
+    })();
+  </script>
+  </body>
+  </html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Donors — Community</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/><path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>MediAid</span>
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="firstaid.html">Emergency Info</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="donations.html">Donations</a></li>
+        <li><a class="active" href="donors.html">Donors</a></li>
+        <li><a href="patients.html">Patients</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <section id="donors" class="section">
+        <div class="container">
+          <h2>Community Donors</h2>
+          <p class="section-lead">All pledges listed here. Use search to filter.</p>
+          <div class="grid cards">
+            <article class="card">
+              <h3>Organ Donors</h3>
+              <div class="form-actions" style="margin:0 0 12px; align-items:center;">
+                <input id="organ-search" type="search" placeholder="Search organ donors by name, city, organ" style="flex:1; min-width:220px;">
+                <span class="btn btn-ghost" style="pointer-events:none;">Total: <strong id="organ-total">0</strong></span>
+                <button id="organ-donors-refresh" class="btn btn-outline" type="button">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table class="table" aria-label="Organ donors list">
+                  <thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Organ</th></tr></thead>
+                  <tbody id="organ-rows"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Blood Donors</h3>
+              <div class="form-actions" style="margin:0 0 12px; align-items:center;">
+                <input id="blood-search" type="search" placeholder="Search blood donors by name, city, group" style="flex:1; min-width:220px;">
+                <span class="btn btn-ghost" style="pointer-events:none;">Total: <strong id="blood-total">0</strong></span>
+                <button id="blood-donors-refresh" class="btn btn-outline" type="button">Refresh</button>
+              </div>
+              <div class="table-wrap">
+                <table class="table" aria-label="Blood donors list">
+                  <thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Blood Group</th></tr></thead>
+                  <tbody id="blood-rows"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="firstaid.html">First Aid Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="subfooter">© <span id="year">2025</span> MediAid.</div>
+    </footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      (function(){
+        // minimal rendering reuse from index.html if present
+        function get(key, fb){ try{return JSON.parse(localStorage.getItem(key))||fb}catch{return fb} }
+        function renderOrgan(q=''){ const rows=document.getElementById('organ-rows'); const all=get('organ-donors',[]); const items=q?all.filter(d=>`${d.name} ${d.city} ${d.organ}`.toLowerCase().includes(q.toLowerCase())):all; rows.innerHTML=''; items.forEach(d=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${d.name}</td><td>${d.phone}</td><td>${d.city}</td><td>${d.organ}</td>`; rows.appendChild(tr); }); document.getElementById('organ-total').textContent=String(all.length); if(items.length===0){ const tr=document.createElement('tr'); tr.className='empty-row'; tr.innerHTML='<td colspan="4">No matches found</td>'; rows.appendChild(tr);} }
+        function renderBlood(q=''){ const rows=document.getElementById('blood-rows'); const all=get('blood-donors',[]); const items=q?all.filter(d=>`${d.name} ${d.city} ${d.group}`.toLowerCase().includes(q.toLowerCase())):all; rows.innerHTML=''; items.forEach(d=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${d.name}</td><td>${d.phone}</td><td>${d.city}</td><td>${d.group}</td>`; rows.appendChild(tr); }); document.getElementById('blood-total').textContent=String(all.length); if(items.length===0){ const tr=document.createElement('tr'); tr.className='empty-row'; tr.innerHTML='<td colspan="4">No matches found</td>'; rows.appendChild(tr);} }
+        const os=document.getElementById('organ-search'); const bs=document.getElementById('blood-search');
+        if(os) os.addEventListener('input',()=>renderOrgan(os.value));
+        if(bs) bs.addEventListener('input',()=>renderBlood(bs.value));
+        document.getElementById('organ-donors-refresh')?.addEventListener('click',()=>renderOrgan(os?.value||''));
+        document.getElementById('blood-donors-refresh')?.addEventListener('click',()=>renderBlood(bs?.value||''));
+        renderOrgan(''); renderBlood('');
+      })();
+    </script>
+  </body>
+  </html>
+
+

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Info — First Aid Guides</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/><path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>MediAid</span>
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html" data-translate="nav.home">Home</a></li>
+        <li><a class="active" href="firstaid.html" data-translate="nav.emergency_info">Emergency Info</a></li>
+        <li><a href="doctors.html" data-translate="nav.doctors">Doctors</a></li>
+        <li><a href="appointments.html" data-translate="nav.appointments">Appointments</a></li>
+        <li><a href="donations.html" data-translate="nav.donations">Donations</a></li>
+        <li><a href="donors.html" data-translate="nav.donors">Donors</a></li>
+        <li><a href="patients.html" data-translate="nav.patients">Patients</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html" data-translate="nav.contact">Contact</a></li>
+      </ul>
+      <div class="language-switcher">
+        <select id="language-select" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <section id="info" class="section info">
+        <div class="container">
+          <h2 data-translate="firstaid.title">Immediate First Aid Guides</h2>
+          <p class="section-lead" data-translate="firstaid.lead">Quick, lifesaving steps you can follow before help arrives.</p>
+          <div class="grid cards">
+            <article class="card">
+              <img src="data:image/jpeg;base64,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" alt="Calling emergency services before CPR" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>CPR Basics</h3>
+              <p>Check responsiveness, call emergency services, begin chest compressions at 100–120/min.</p>
+              <a class="link" href="#cpr" data-translate="firstaid.cpr">CPR Guidelines (with video) →</a>
+            </article>
+            <article class="card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkSiqkhLqjIp-CgQVOVZdVXOrKudnaevUUZQ&s" alt="Direct pressure on wound for severe bleeding" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>Severe Bleeding</h3>
+              <p>Apply firm pressure with a clean cloth, elevate if possible, avoid removing soaked dressings.</p>
+              <a class="link" href="#bleeding" data-translate="firstaid.read_guide">Read full guide →</a>
+            </article>
+            <article class="card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA6hXmyiUpZNzDjAKK7bG5G1yvfz0ibplgYA&s" alt="FAST stroke check illustration context" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>Stroke (FAST)</h3>
+              <p>Face drooping, Arm weakness, Speech difficulty — Time to call emergency services immediately.</p>
+              <a class="link" href="#stroke" data-translate="firstaid.read_guide">Read full guide →</a>
+            </article>
+            <article class="card">
+              <img src="https://assets.clevelandclinic.org/transform/1dc4b1b0-befc-45a3-af1e-245ba71d2772/AllergicReactions-13552298752-770x533-1_jpg" alt="Using an epinephrine auto-injector" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>Allergic Reaction</h3>
+              <p>Use epinephrine if prescribed, call emergency services, lie down and raise legs if dizzy.</p>
+              <a class="link" href="#allergy" data-translate="firstaid.read_guide">Read full guide →</a>
+            </article>
+            <article class="card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXCLhmxT8VlBObDmbyDKixoTKYz9whoWeqlg&s" alt="Cooling a burn under running water" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>Burns</h3>
+              <p>Cool the burn under running water for 20 minutes; do not apply ice, oils, or creams.</p>
+              <a class="link" href="#burns" data-translate="firstaid.read_guide">Read full guide →</a>
+            </article>
+            <article class="card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbLLkbQVm2phpkQO2kYu8fWrsryu-HaHRgfw&s" alt="Back blows for choking adult" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>Choking (Adult)</h3>
+              <p>Ask “Are you choking?” If unable to speak/cough, give abdominal thrusts (Heimlich) until relief.</p>
+              <a class="link" href="#choking" data-translate="firstaid.read_guide">Read full guide →</a>
+            </article>
+            <article class="card">
+              <img src="data:image/jpeg;base64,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" alt="Supporting person with chest pain" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>Heart Attack</h3>
+              <p>Call 108, have the person rest, give aspirin if not allergic and conscious, monitor breathing.</p>
+              <a class="link" href="#heart-attack" data-translate="firstaid.read_guide">Read full guide →</a>
+            </article>
+            <article class="card">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsiOB2g3f_ShKkEQnXeNoObfQt8G8GukWbug&s" alt="Immobilizing an injured arm with a sling" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:10px;margin-bottom:8px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--border-glass);" />
+              <h3>Fracture/Sprain</h3>
+              <p>Immobilize the area, apply cold pack, avoid moving the limb; seek medical care promptly.</p>
+              <a class="link" href="#fracture" data-translate="firstaid.read_guide">Read full guide →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    <!-- Detailed Guides -->
+    <section id="bleeding" class="section guide">
+      <div class="container">
+        <div class="guide-header">
+          <span class="pill">Guide</span>
+          <h2>Severe Bleeding</h2>
+          <p class="section-lead">Act fast to reduce blood loss while help is on the way.</p>
+        </div>
+        <div class="guide-body">
+          <img src="https://images.unsplash.com/photo-1580281657527-47e2d3a0caa9?q=80&w=1600&auto=format&fit=crop" alt="Applying direct pressure to control severe bleeding" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow); margin-bottom:12px;" />
+          <ol class="steps">
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=200&auto=format&fit=crop" alt="Phone call" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Call 108</strong> if bleeding is severe or spurting.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=200&auto=format&fit=crop" alt="Applying pressure" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Apply firm, direct pressure</strong> with a clean cloth or bandage. Do not remove soaked dressings; add more on top.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1561214078-f3247647fc5e?q=80&w=200&auto=format&fit=crop" alt="Elevate limb" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Elevate</strong> the bleeding part above the heart if possible and not fractured.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1612538498852-32457f866f6a?q=80&w=200&auto=format&fit=crop" alt="Tourniquet" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Tourniquet</strong> only if trained and life-threatening limb bleed persists.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?q=80&w=200&auto=format&fit=crop" alt="Caution: do not remove embedded object" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Do not</strong> probe the wound or remove embedded objects; pad around them.</div>
+            </li>
+          </ol>
+          <div class="note warning"><strong>Note:</strong> Watch for shock: pale, cold, rapid pulse. Keep the person warm and still.</div>
+        </div>
+        <div class="guide-actions"><a class="btn btn-outline" href="#info">← Back to Guides</a><a class="btn btn-primary" href="tel:108">Call 108</a></div>
+      </div>
+    </section>
+
+    <section id="stroke" class="section guide">
+      <div class="container">
+        <div class="guide-header">
+          <span class="pill">Guide</span>
+          <h2>Stroke — FAST</h2>
+          <p class="section-lead">Recognize stroke quickly; immediate care saves brain function.</p>
+        </div>
+        <div class="guide-body">
+          <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?q=80&w=1600&auto=format&fit=crop" alt="Recognizing stroke symptoms using the FAST check" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow); margin-bottom:12px;" />
+          <ol class="steps">
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=200&auto=format&fit=crop" alt="Face droop check" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>F</strong>ace: Ask them to smile — look for droop.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1552980403-9b3d0e599dc0?q=80&w=200&auto=format&fit=crop" alt="Arm raise test" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>A</strong>rm: Ask them to raise both arms — one drifts down?</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=200&auto=format&fit=crop" alt="Speech assessment" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>S</strong>peech: Slurred or strange?</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?q=80&w=200&auto=format&fit=crop" alt="Time to call" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>T</strong>ime: <strong>Call 108</strong> immediately. Note symptom onset time.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=200&auto=format&fit=crop" alt="No food or drink" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Do not</strong> give food, drink, or medications unless instructed by a professional.</div>
+            </li>
+          </ol>
+        </div>
+        <div class="guide-actions"><a class="btn btn-outline" href="#info">← Back to Guides</a><a class="btn btn-primary" href="tel:108">Call 108</a></div>
+      </div>
+    </section>
+
+    <section id="allergy" class="section guide">
+      <div class="container">
+        <div class="guide-header">
+          <span class="pill">Guide</span>
+          <h2>Severe Allergic Reaction (Anaphylaxis)</h2>
+          <p class="section-lead">Rapid treatment is critical for breathing or circulation problems.</p>
+        </div>
+        <div class="guide-body">
+          <img src="https://images.unsplash.com/photo-1600959907703-125ba1374a12?q=80&w=1600&auto=format&fit=crop" alt="Using an epinephrine auto-injector for severe allergic reaction" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow); margin-bottom:12px;" />
+          <ol class="steps">
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=200&auto=format&fit=crop" alt="Epinephrine injector" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Use epinephrine</strong> auto-injector immediately if available and prescribed.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=200&auto=format&fit=crop" alt="Call emergency services" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Call 108</strong> even if symptoms improve; biphasic reactions can recur.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1586201375761-83865001e31b?q=80&w=200&auto=format&fit=crop" alt="Legs elevated rest position" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Lying flat with legs raised</strong> if dizzy; avoid standing suddenly.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?q=80&w=200&auto=format&fit=crop" alt="Monitoring breathing" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Loosen tight clothing</strong> and monitor breathing. Be prepared to perform CPR.</div>
+            </li>
+          </ol>
+        </div>
+        <div class="guide-actions"><a class="btn btn-outline" href="#info">← Back to Guides</a><a class="btn btn-primary" href="tel:108">Call 108</a></div>
+      </div>
+    </section>
+
+    <section id="burns" class="section guide">
+      <div class="container">
+        <div class="guide-header">
+          <span class="pill">Guide</span>
+          <h2>Burns</h2>
+          <p class="section-lead">Cool the burn and protect the skin; avoid home remedies.</p>
+        </div>
+        <div class="guide-body">
+          <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476e?q=80&w=1600&auto=format&fit=crop" alt="Cooling a burn under running water" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow); margin-bottom:12px;" />
+          <ol class="steps">
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=200&auto=format&fit=crop" alt="Running water cooling burn" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Cool with cool running water</strong> for 20 minutes; remove rings/tight items.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1607252650355-f7fd0460ccdb?q=80&w=200&auto=format&fit=crop" alt="No ice or creams" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Do not</strong> apply ice, butter, oils, toothpaste, or powders.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1580281657527-47e2d3a0caa9?q=80&w=200&auto=format&fit=crop" alt="Cover with sterile dressing" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Cover loosely</strong> with non‑stick sterile dressing or cling film.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=200&auto=format&fit=crop" alt="Seek medical care" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Seek care</strong> for large, deep, facial, genital, or electrical/chemical burns.</div>
+            </li>
+          </ol>
+        </div>
+        <div class="guide-actions"><a class="btn btn-outline" href="#info">← Back to Guides</a><a class="btn btn-primary" href="tel:108">Call 108</a></div>
+      </div>
+    </section>
+
+    <section id="choking" class="section guide">
+      <div class="container">
+        <div class="guide-header">
+          <span class="pill">Guide</span>
+          <h2>Choking — Adult</h2>
+          <p class="section-lead">If they cannot cough, speak, or breathe, act immediately.</p>
+        </div>
+        <div class="guide-body">
+          <img src="https://images.unsplash.com/photo-1600959907623-0f3b3b2a5bd1?q=80&w=1600&auto=format&fit=crop" alt="Performing back blows for adult choking" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow); margin-bottom:12px;" />
+          <ol class="steps">
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=200&auto=format&fit=crop" alt="Ask and assess if choking" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Ask</strong> if choking. If yes and ineffective cough, stand behind them.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=200&auto=format&fit=crop" alt="Back blows technique" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Give 5 back blows</strong> between shoulder blades with heel of hand.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=200&auto=format&fit=crop" alt="Heimlich thrusts" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Then 5 abdominal thrusts (Heimlich)</strong>. Alternate 5 and 5 until relief or they become unresponsive.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=200&auto=format&fit=crop" alt="Call and CPR if unresponsive" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>If unresponsive</strong>: call 108, start CPR. Check mouth for visible object before breaths.</div>
+            </li>
+          </ol>
+        </div>
+        <div class="guide-actions"><a class="btn btn-outline" href="#info">← Back to Guides</a><a class="btn btn-primary" href="tel:108">Call 108</a></div>
+      </div>
+    </section>
+
+    <section id="heart-attack" class="section guide">
+      <div class="container">
+        <div class="guide-header">
+          <span class="pill">Guide</span>
+          <h2>Heart Attack</h2>
+          <p class="section-lead">Chest pressure, shortness of breath, sweating, nausea — act now.</p>
+        </div>
+        <div class="guide-body">
+          <img src="https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?q=80&w=1600&auto=format&fit=crop" alt="Supporting a person with chest pain while awaiting emergency services" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow); margin-bottom:12px;" />
+          <ol class="steps">
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1526256262350-7da7584cf5eb?q=80&w=200&auto=format&fit=crop" alt="Call 108" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Call 108</strong> immediately. Keep the person at rest, calm, and warm.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?q=80&w=200&auto=format&fit=crop" alt="Aspirin tablet" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Give aspirin</strong> (160–325 mg) to chew if not allergic, not bleeding, and conscious.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?q=80&w=200&auto=format&fit=crop" alt="Loosen clothing and monitor" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Loosen tight clothing</strong>; be ready to start CPR if they collapse.</div>
+            </li>
+          </ol>
+        </div>
+        <div class="guide-actions"><a class="btn btn-outline" href="#info">← Back to Guides</a><a class="btn btn-primary" href="tel:108">Call 108</a></div>
+      </div>
+    </section>
+
+    <section id="fracture" class="section guide">
+      <div class="container">
+        <div class="guide-header">
+          <span class="pill">Guide</span>
+          <h2>Fracture or Sprain</h2>
+          <p class="section-lead">Immobilize and reduce swelling; avoid unnecessary movement.</p>
+        </div>
+        <div class="guide-body">
+          <img src="https://images.unsplash.com/photo-1571772805064-207997255f18?q=80&w=1600&auto=format&fit=crop" alt="Immobilizing an injured arm with a sling" style="width:100%; height:auto; border-radius:12px; border:1px solid var(--border-glass); box-shadow: var(--shadow); margin-bottom:12px;" />
+          <ol class="steps">
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1571772996211-2f02c9727629?q=80&w=200&auto=format&fit=crop" alt="Immobilize limb with sling" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Immobilize</strong> the joint/limb in the position found; use a splint/sling if trained.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1612538498852-32457f866f6a?q=80&w=200&auto=format&fit=crop" alt="Cold pack on injury" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Cold pack</strong> wrapped in cloth 15–20 minutes on/off to reduce swelling.</div>
+            </li>
+            <li style="display:flex; gap:10px; align-items:flex-start;">
+              <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=200&auto=format&fit=crop" alt="Call 108 for severe injury" style="width:48px; height:48px; object-fit:cover; border-radius:8px; border:1px solid var(--border-glass);" />
+              <div><strong>Do not</strong> straighten a deformed limb. <strong>Call 108</strong> if severe pain, deformity, or loss of function.</div>
+            </li>
+          </ol>
+        </div>
+        <div class="guide-actions"><a class="btn btn-outline" href="#info">← Back to Guides</a><a class="btn btn-primary" href="tel:108">Call 108</a></div>
+      </div>
+    </section>
+
+      <section id="cpr" class="section guide">
+        <div class="container">
+          <div class="guide-header">
+            <span class="pill">Guide</span>
+            <h2>CPR Basics — Adult</h2>
+            <p class="section-lead">This is an educational overview. Always follow local protocols and certified training.</p>
+          </div>
+          <div class="guide-body">
+            <ol class="steps">
+              <li><strong>Check scene safety</strong> and put on gloves if available.</li>
+              <li><strong>Check responsiveness</strong> by tapping shoulders and shouting.</li>
+              <li><strong>Call emergency services (108)</strong> or ask someone to call and bring an AED.</li>
+              <li><strong>Open airway</strong> with head-tilt/chin-lift. Look, listen, and feel for normal breathing (≤10 seconds).</li>
+              <li><strong>Begin chest compressions</strong>: center of chest, 2 inches (5 cm) deep, rate 100–120/min, full recoil.</li>
+              <li><strong>Give rescue breaths</strong> if trained: 30 compressions + 2 breaths, each over 1 second with chest rise.</li>
+              <li><strong>Use an AED</strong> as soon as available; follow prompts. Minimize interruptions to compressions.</li>
+              <li>Continue cycles until <strong>help arrives</strong>, signs of life, or you cannot continue.</li>
+            </ol>
+            <div class="note warning">
+              <strong>Important:</strong> For children/infants, technique and depths differ. Hands-only CPR is recommended for untrained bystanders.
+            </div>
+          </div>
+          <div class="guide-video">
+            <h3 style="margin-bottom:8px;">Watch: Hands-Only CPR</h3>
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/M4ACYp75mjU?rel=0" title="How to Perform Hands-Only CPR" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="firstaid.html">First Aid Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="subfooter">© <span id="year">2025</span> MediAid.</div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+  </html>
+
+

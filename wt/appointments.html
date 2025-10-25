@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Appointments — Book a Visit</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/><path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>MediAid</span>
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html" data-translate="nav.home">Home</a></li>
+        <li><a href="firstaid.html" data-translate="nav.emergency_info">Emergency Info</a></li>
+        <li><a href="doctors.html" data-translate="nav.doctors">Doctors</a></li>
+        <li><a class="active" href="appointments.html" data-translate="nav.appointments">Appointments</a></li>
+        <li><a href="donations.html" data-translate="nav.donations">Donations</a></li>
+        <li><a href="donors.html" data-translate="nav.donors">Donors</a></li>
+        <li><a href="patients.html" data-translate="nav.patients">Patients</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html" data-translate="nav.contact">Contact</a></li>
+      </ul>
+      <div class="language-switcher">
+        <select id="language-select" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <section id="appointments" class="section appointments">
+        <div class="container">
+          <h2 data-translate="appointments.title">Book an Appointment</h2>
+          <p class="section-lead" data-translate="appointments.lead">Fill out the form to request a visit. We’ll confirm by phone or email.</p>
+          <form class="form" action="#" method="get" aria-label="Appointment form">
+            <div class="form-grid">
+              <div class="form-field"><label for="fullName">Full Name</label><input id="fullName" name="fullName" type="text" required placeholder="Your name" /></div>
+              <div class="form-field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com" /></div>
+              <div class="form-field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" required placeholder="999-999-9999" /></div>
+              <div class="form-field"><label for="doctor">Doctor</label><select id="doctor" name="doctor" required><option value="">Select a doctor</option></select></div>
+              <div class="form-field"><label for="date">Preferred Date</label><input id="date" name="date" type="date" required /></div>
+              <div class="form-field"><label for="time">Preferred Time</label><input id="time" name="time" type="time" required /></div>
+              <div class="form-field form-span"><label for="notes">Notes</label><textarea id="notes" name="notes" rows="3" placeholder="Symptoms or special requests (optional)"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" data-translate="appointments.submit">Request Appointment</button>
+              <a class="btn btn-ghost" href="doctors.html" data-translate="appointments.see_doctors">See Doctors</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="firstaid.html">First Aid Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="subfooter">© <span id="year">2025</span> MediAid.</div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+  </html>
+
+

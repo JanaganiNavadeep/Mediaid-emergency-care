@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — SVIMS-Inspired</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/><path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>MediAid</span>
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="firstaid.html">Emergency Info</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="donations.html">Donations</a></li>
+        <li><a href="donors.html">Donors</a></li>
+        <li><a href="patients.html">Patients</a></li>
+        <li><a class="active" href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <section class="section">
+        <div class="container">
+          <h2>About Our Hospital</h2>
+          <p class="section-lead">A tertiary care referral center offering super-specialty services with a patient-first approach.</p>
+          <div class="grid cards" style="grid-template-columns: 1.2fr 1fr; gap: 18px;">
+            <article class="card">
+              <h3>Mission</h3>
+              <p>Service, training, and research in advanced medical sciences and technology to benefit the community.</p>
+              <h3>Values</h3>
+              <ul>
+                <li>Compassionate, evidence-based care</li>
+                <li>Quality and patient safety</li>
+                <li>Education and innovation</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Director-cum-Vice Chancellor</h3>
+              <p><strong>Prof. R. V. Kumar</strong><br/>MBBS (OSM), MS (PGIMER), M.Ch CTS (AIIMS, New Delhi)</p>
+              <p>Leading with a vision for equitable, quality healthcare.</p>
+              <a class="btn btn-outline" href="https://svimstpt.ap.nic.in/#" target="_blank" rel="noopener">Official SVIMS Site</a>
+            </article>
+          </div>
+          <div class="grid cards" style="margin-top:16px; grid-template-columns: repeat(3, 1fr);">
+            <article class="card"><h3>NABH</h3><p>Commitment to continuous quality improvement and patient safety.</p></article>
+            <article class="card"><h3>NIRF Data 2025</h3><p>Transparent reporting on academic and research performance.</p></article>
+            <article class="card"><h3>UGC 12(B)</h3><p>Recognized for grants and academic collaboration under UGC 12(B).</p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="contact">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="firstaid.html">First Aid Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="subfooter">© <span id="year">2025</span> MediAid.</div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  </body>
+  </html>
+
+

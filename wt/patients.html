@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patients — Recent Appointments</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/><path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>MediAid</span>
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="firstaid.html">Emergency Info</a></li>
+        <li><a href="doctors.html">Doctors</a></li>
+        <li><a href="appointments.html">Appointments</a></li>
+        <li><a href="donations.html">Donations</a></li>
+        <li><a href="donors.html">Donors</a></li>
+        <li><a class="active" href="patients.html">Patients</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <section id="patients" class="section patients">
+        <div class="container">
+          <h2>Patients</h2>
+          <p class="section-lead">Recently booked appointments appear here. Use search to filter.</p>
+          <div class="form-actions" style="margin:0 0 12px; align-items:center;">
+            <input id="patient-search" type="search" placeholder="Search patients by name, email, phone, or doctor" style="flex:1; min-width:240px;">
+            <span class="btn btn-ghost" style="pointer-events:none;">Total: <strong id="patients-total">0</strong></span>
+          </div>
+          <div class="table-wrap">
+            <table class="table" aria-label="Patients list">
+              <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Doctor</th><th>Date</th><th>Time</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="firstaid.html">First Aid Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="subfooter">© <span id="year">2025</span> MediAid.</div>
+    </footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      (function(){
+        function get(key, fb){ try{return JSON.parse(localStorage.getItem(key))||fb}catch{return fb} }
+        function render(filter=''){
+          const tbody=document.querySelector('#patients tbody');
+          const all=get('patients',[]);
+          const q=filter.trim().toLowerCase();
+          const items=q?all.filter(p=>`${p.name} ${p.email} ${p.phone} ${p.doctor}`.toLowerCase().includes(q)):all;
+          tbody.innerHTML='';
+          items.forEach(p=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${p.name}</td><td>${p.email}</td><td>${p.phone}</td><td>${p.doctor}</td><td>${p.date}</td><td>${p.time}</td>`; tbody.appendChild(tr); });
+          document.getElementById('patients-total').textContent=String(all.length);
+        }
+        const input=document.getElementById('patient-search');
+        if(input) input.addEventListener('input',()=>render(input.value));
+        render('');
+      })();
+    </script>
+  </body>
+  </html>
+
+

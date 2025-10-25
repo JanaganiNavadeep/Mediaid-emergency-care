@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organ Pledge</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/><path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>MediAid</span>
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donations.html">Donations</a></li>
+        <li><a class="active" href="organ-pledge.html">Organ Pledge</a></li>
+        <li><a href="blood-pledge.html">Blood Pledge</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <section id="organ-pledge" class="section">
+        <div class="container">
+          <h2>Pledge an Organ</h2>
+          <p class="section-lead">Select an organ and enter your details to pledge.</p>
+          <form id="organFormInline" class="form" action="#" method="get" aria-label="Organ donation form (inline)">
+            <div class="note warning" role="note"><strong>Ethics:</strong> Pledges are voluntary and altruistic. Buying or selling human organs is illegal and strictly prohibited.</div>
+            <div class="organ-grid" role="group" aria-label="Select an organ">
+              <label class="organ-card"><input class="visually-hidden" type="radio" name="organ" value="Heart" required><div class="emoji" aria-hidden="true">❤️</div><h4>Heart</h4><p class="blurb">Restores life for end-stage heart failure.</p></label>
+              <label class="organ-card"><input class="visually-hidden" type="radio" name="organ" value="Lungs" required><div class="emoji" aria-hidden="true">🫁</div><h4>Lungs</h4><p class="blurb">Supports severe lung disease patients.</p></label>
+              <label class="organ-card"><input class="visually-hidden" type="radio" name="organ" value="Kidneys" required><div class="emoji" aria-hidden="true">🩺</div><h4>Kidneys</h4><p class="blurb">Frees patients from dialysis.</p></label>
+              <label class="organ-card"><input class="visually-hidden" type="radio" name="organ" value="Liver" required><div class="emoji" aria-hidden="true">🧬</div><h4>Liver</h4><p class="blurb">Lifesaving for liver failure.</p></label>
+              <label class="organ-card"><input class="visually-hidden" type="radio" name="organ" value="Corneas" required><div class="emoji" aria-hidden="true">👁️</div><h4>Corneas</h4><p class="blurb">Restores sight.</p></label>
+              <label class="organ-card"><input class="visually-hidden" type="radio" name="organ" value="Tissues" required><div class="emoji" aria-hidden="true">🦴</div><h4>Tissues</h4><p class="blurb">Supports many surgical needs.</p></label>
+            </div>
+            <div class="form-grid" style="margin-top:12px;">
+              <div class="form-field"><label for="organNameInline">Full Name</label><input id="organNameInline" name="name" type="text" required placeholder="Your name" /></div>
+              <div class="form-field"><label for="organPhoneInline">Phone</label><input id="organPhoneInline" name="phone" type="tel" required placeholder="999-999-9999" /></div>
+              <div class="form-field"><label for="organCityInline">City</label><input id="organCityInline" name="city" type="text" required placeholder="Your city" /></div>
+              <div class="form-field"><label for="organEmailInline">Email</label><input id="organEmailInline" name="email" type="email" placeholder="you@example.com" /></div>
+            </div>
+            <div class="form-actions">
+              <a class="btn btn-ghost" href="donations.html">Back</a>
+              <button class="btn btn-primary" type="submit">Pledge Organ</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="firstaid.html">First Aid Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="subfooter">© <span id="year">2025</span> MediAid.</div>
+    </footer>
+    <script>
+      document.getElementById('year').textContent = new Date().getFullYear();
+      (function(){
+        const form=document.getElementById('organFormInline');
+        function get(key, fb){ try{return JSON.parse(localStorage.getItem(key))||fb}catch{return fb} }
+        function set(key, v){ localStorage.setItem(key, JSON.stringify(v)); }
+        form?.addEventListener('submit', function(e){ e.preventDefault(); const fd=new FormData(form); const organ=fd.get('organ'); if(!organ){return} const entry={ id:`o-${Date.now()}-${Math.floor(Math.random()*1000)}`, organ: String(organ), name: String(fd.get('name')||''), phone: String(fd.get('phone')||''), city: String(fd.get('city')||''), email: String(fd.get('email')||'') }; const donors=get('organ-donors',[]); donors.unshift(entry); set('organ-donors', donors); form.reset(); location.href='donors.html'; });
+      })();
+    </script>
+  </body>
+  </html>
+
+

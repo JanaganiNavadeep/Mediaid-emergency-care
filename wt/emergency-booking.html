@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emergency Booking — Organs & Blood</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="lang.js" defer></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Home">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/><path d="M12 6V12L16 14" stroke="#ffd700" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>MediAid</span>
+      </a>
+      <input type="checkbox" id="menu-toggle" aria-label="Toggle navigation" />
+      <label for="menu-toggle" class="hamburger"><span class="bar"></span><span class="bar"></span><span class="bar"></span></label>
+      <ul class="nav-links">
+        <li><a href="index.html" data-translate="nav.home">Home</a></li>
+        <li><a href="firstaid.html" data-translate="nav.emergency_info">Emergency Info</a></li>
+        <li><a href="doctors.html" data-translate="nav.doctors">Doctors</a></li>
+        <li><a href="appointments.html" data-translate="nav.appointments">Appointments</a></li>
+        <li><a href="donations.html" data-translate="nav.donations">Donations</a></li>
+        <li><a class="active" href="emergency-booking.html" data-translate="nav.emergency_booking">Emergency Booking</a></li>
+        <li><a href="donors.html" data-translate="nav.donors">Donors</a></li>
+        <li><a href="patients.html" data-translate="nav.patients">Patients</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="departments.html">Departments</a></li>
+        <li><a href="contact.html" data-translate="nav.contact">Contact</a></li>
+      </ul>
+      <div class="language-switcher">
+        <select id="language-select" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+        </select>
+      </div>
+    </header>
+
+    <main>
+      <section id="emergency" class="section">
+        <div class="container">
+          <h2 data-translate="emergency_booking.title">Emergency Booking — Organs & Blood</h2>
+          <p class="section-lead" data-translate="emergency_booking.lead">Request required organ or blood urgently. We’ll record your need so responders can reach you quickly.</p>
+
+          <div class="grid cards">
+            <article class="card">
+              <h3 data-translate="emergency_booking.organ_title">Request an Organ</h3>
+              <form id="organRequestForm" class="form" action="#" method="get" aria-label="Organ request form">
+                <div class="form-grid">
+                  <div class="form-field"><label for="reqOrgan">Needed Organ</label><select id="reqOrgan" name="organ" required><option value="">Select an organ</option><option>Heart</option><option>Lungs</option><option>Kidneys</option><option>Liver</option><option>Corneas</option><option>Tissues</option></select></div>
+                  <div class="form-field"><label for="reqName">Patient Name</label><input id="reqName" name="name" type="text" required placeholder="Full name" /></div>
+                  <div class="form-field"><label for="reqPhone">Phone</label><input id="reqPhone" name="phone" type="tel" required placeholder="999-999-9999" /></div>
+                  <div class="form-field"><label for="reqCity">City</label><input id="reqCity" name="city" type="text" required placeholder="Your city" /></div>
+                  <div class="form-field"><label for="reqHospital">Hospital</label><input id="reqHospital" name="hospital" type="text" required placeholder="Hospital name" /></div>
+                  <div class="form-field"><label for="reqUrgency">Urgency</label><select id="reqUrgency" name="urgency" required><option value="Immediate">Immediate (ASAP)</option><option value="6-12h">Within 6–12 hours</option><option value="24h">Within 24 hours</option></select></div>
+                  <div class="form-field form-span"><label for="reqNotes">Notes</label><textarea id="reqNotes" name="notes" rows="3" placeholder="Any additional details (optional)"></textarea></div>
+                </div>
+                <div class="form-actions"><button class="btn btn-primary" type="submit" data-translate="emergency_booking.submit_organ">Submit Organ Request</button><a class="btn btn-ghost" href="donors.html" data-translate="emergency_booking.view_donors">View Donors</a></div>
+              </form>
+            </article>
+
+            <article class="card">
+              <h3 data-translate="emergency_booking.blood_title">Request Blood</h3>
+              <form id="bloodRequestForm" class="form" action="#" method="get" aria-label="Blood request form">
+                <div class="form-grid">
+                  <div class="form-field"><label for="reqGroup">Blood Group</label><select id="reqGroup" name="group" required><option value="">Select group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+                  <div class="form-field"><label for="reqBName">Patient Name</label><input id="reqBName" name="name" type="text" required placeholder="Full name" /></div>
+                  <div class="form-field"><label for="reqBPhone">Phone</label><input id="reqBPhone" name="phone" type="tel" required placeholder="999-999-9999" /></div>
+                  <div class="form-field"><label for="reqBCity">City</label><input id="reqBCity" name="city" type="text" required placeholder="Your city" /></div>
+                  <div class="form-field"><label for="reqHospitalB">Hospital</label><input id="reqHospitalB" name="hospital" type="text" required placeholder="Hospital name" /></div>
+                  <div class="form-field"><label for="reqUnits">Units Needed</label><input id="reqUnits" name="units" type="number" min="1" step="1" placeholder="e.g., 2" /></div>
+                  <div class="form-field"><label for="reqBUrgency">Urgency</label><select id="reqBUrgency" name="urgency" required><option value="Immediate">Immediate (ASAP)</option><option value="6-12h">Within 6–12 hours</option><option value="24h">Within 24 hours</option></select></div>
+                  <div class="form-field form-span"><label for="reqBNotes">Notes</label><textarea id="reqBNotes" name="notes" rows="3" placeholder="Any additional details (optional)"></textarea></div>
+                </div>
+                <div class="form-actions"><button class="btn btn-primary" type="submit" data-translate="emergency_booking.submit_blood">Submit Blood Request</button><a class="btn btn-ghost" href="donors.html" data-translate="emergency_booking.view_donors">View Donors</a></div>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <div>
+          <h3>MediAid</h3>
+          <p>Designed for rapid guidance in emergencies. Not a substitute for professional care.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="tel:108">Emergency: 108</a></li>
+          <li><a href="firstaid.html">First Aid Guides</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="subfooter">© <span id="year">2025</span> MediAid.</div>
+    </footer>
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+    <script>
+      (function() {
+        const store = {
+          get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+          set(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
+        };
+
+        const organForm = document.getElementById('organRequestForm');
+        if (organForm) {
+          organForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fd = new FormData(organForm);
+            const organ = fd.get('organ')?.toString() || '';
+            if (!organ) return;
+            const req = {
+              id: `or-${Date.now()}-${Math.floor(Math.random()*1000)}`,
+              organ,
+              name: fd.get('name')?.toString().trim() || '',
+              phone: fd.get('phone')?.toString().trim() || '',
+              city: fd.get('city')?.toString().trim() || '',
+              hospital: fd.get('hospital')?.toString().trim() || '',
+              urgency: fd.get('urgency')?.toString() || '',
+              notes: fd.get('notes')?.toString().trim() || ''
+            };
+            const list = store.get('organ-requests', []);
+            list.unshift(req);
+            store.set('organ-requests', list);
+            // Requests functionality removed
+          });
+        }
+
+        const bloodForm = document.getElementById('bloodRequestForm');
+        if (bloodForm) {
+          bloodForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const fd = new FormData(bloodForm);
+            const group = fd.get('group')?.toString() || '';
+            if (!group) return;
+            const req = {
+              id: `br-${Date.now()}-${Math.floor(Math.random()*1000)}`,
+              group,
+              name: fd.get('name')?.toString().trim() || '',
+              phone: fd.get('phone')?.toString().trim() || '',
+              city: fd.get('city')?.toString().trim() || '',
+              hospital: fd.get('hospital')?.toString().trim() || '',
+              units: Number(fd.get('units') || 0) || 0,
+              urgency: fd.get('urgency')?.toString() || '',
+              notes: fd.get('notes')?.toString().trim() || ''
+            };
+            const list = store.get('blood-requests', []);
+            list.unshift(req);
+            store.set('blood-requests', list);
+            // Requests functionality removed
+          });
+        }
+      })();
+    </script>
+  </body>
+  </html>
+
+
